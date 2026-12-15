@@ -9,7 +9,9 @@ export type {
   OpinionatedConfig,
   OpinionatedConfigList,
   OpinionatedPluginReference,
+  OpinionatedRules,
   OpinionatedStrictConfig,
+  OxlintCompanionConfigs,
   PluginConfigs,
   SharedConfigs,
 } from "./types";

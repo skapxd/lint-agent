@@ -35,10 +35,14 @@ export type SharedConfigs = Record<
   OpinionatedConfig
 >;
 
-export type PluginConfigs = SharedConfigs & {
-  astro: OpinionatedConfigList;
-  nest: OpinionatedConfigList;
-  next: OpinionatedConfigList;
+export type FrameworkConfigs = Record<"astro" | "nest" | "next", OpinionatedConfigList>;
+
+// Por preset, solo las reglas que oxlint no puede correr (necesitan el
+// checker): se combina con dist/oxlint/<preset>.oxlintrc.json para `oxlint && eslint`.
+export type OxlintCompanionConfigs = SharedConfigs & FrameworkConfigs;
+
+export type PluginConfigs = SharedConfigs & FrameworkConfigs & {
+  oxlintCompanion: OxlintCompanionConfigs;
   shared: SharedConfigs;
   strict: OpinionatedStrictConfig;
 };
