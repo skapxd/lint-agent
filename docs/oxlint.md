@@ -38,6 +38,24 @@ oxlint && eslint .
 
 Presets disponibles, con el mismo nombre en los dos lados: `base`, `backend`, `frontend`, `package`, `nest`, `next` y `astro`. Severidad, opciones y bloques por `files` son los del preset de ESLint del mismo nombre.
 
+### Desde código: `oxlint.config.ts`
+
+Para ajustar el preset (apagar una regla, cambiar sus opciones, sumar las tuyas), `@skapxd/lint-agent/oxlint` exporta los mismos presets como objetos en `oxlintPresets`:
+
+```ts
+import { defineConfig } from "oxlint";
+import { oxlintPresets } from "@skapxd/lint-agent/oxlint";
+
+const preset = oxlintPresets.backend;
+
+export default defineConfig({
+  ...preset,
+  rules: { ...preset.rules, "skapxd/no-else": "off" },
+});
+```
+
+oxlint detecta `oxlint.config.ts` sin `-c` y necesita Node 22.18 o superior para ejecutar TypeScript. Las reglas ajustadas por `files` viven en `preset.overrides`.
+
 ## Qué corre dónde
 
 | Grupo | Dónde corre | Reglas |
