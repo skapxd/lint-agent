@@ -1,0 +1,45 @@
+name: Docs
+
+# Los cambios que solo tocan docs no corren el CI completo (ver ci.yml); este
+# workflow verifica lo unico que pueden romper: la integridad de docs/reglas.
+on:
+  push:
+    branches: [ "main" ]
+    paths: [ "docs/**", "**/*.md" ]
+  pull_request:
+    branches: [ "main" ]
+    paths: [ "docs/**", "**/*.md" ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  docs-integrity:
+    name: Docs Integrity
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        # actions/checkout@v6
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+
+      - name: Setup pnpm
+        # pnpm/action-setup@v6
+        uses: pnpm/action-setup@0ebf47130e4866e96fce0953f49152a61190b271
+
+      - name: Use Node.js 22.x
+        # actions/setup-node@v6
+        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
+        with:
+          node-version: 22.x
+          cache: 'pnpm'
+
+      - name: Install dependencies (Frozen Lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Check docs integrity
+        run: pnpm exec vitest run tests/docs-integrity.test.ts

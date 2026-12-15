@@ -5,8 +5,18 @@ on:
     branches: [ "main" ]
     # Cada tag vX.Y.Z dispara la publicacion a NPM.
     tags: [ "v*" ]
+    # Solo docs: lo verifica docs.yml. GitHub no evalua paths en los tags, asi
+    # que la publicacion corre siempre.
+    paths-ignore: [ "docs/**", "**/*.md" ]
   pull_request:
     branches: [ "main" ]
+    paths-ignore: [ "docs/**", "**/*.md" ]
+
+# Un push nuevo a un PR cancela su run anterior. Fuera de los PRs el grupo es
+# unico por run: main y los tags nunca se cancelan ni quedan en espera.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -14,6 +24,8 @@ permissions:
 jobs:
   build-and-test:
     name: Build & Test (Node ${{ matrix.node-version }})
+    # El commit "chore: release" en main se prueba en el run de su tag.
+    if: "github.ref_type == 'tag' || github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'chore: release ')"
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -53,6 +65,8 @@ jobs:
 
   peer-minimum-contract:
     name: Peer Minimum Contract
+    # El commit "chore: release" en main se prueba en el run de su tag.
+    if: "github.ref_type == 'tag' || github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'chore: release ')"
     runs-on: ubuntu-latest
 
     steps:
@@ -79,6 +93,8 @@ jobs:
 
   peer-latest-contract:
     name: Peer Latest Contract
+    # El commit "chore: release" en main se prueba en el run de su tag.
+    if: "github.ref_type == 'tag' || github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'chore: release ')"
     runs-on: ubuntu-latest
 
     steps:
@@ -105,6 +121,8 @@ jobs:
 
   dependency-audit:
     name: Dependency Audit
+    # El commit "chore: release" en main se prueba en el run de su tag.
+    if: "github.ref_type == 'tag' || github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'chore: release ')"
     runs-on: ubuntu-latest
 
     steps:

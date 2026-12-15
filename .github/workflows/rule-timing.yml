@@ -1,10 +1,8 @@
 name: Rule Timing
 
+# Solo a mano (#225): medir en cada tag costaba ~20 min por release.
 on:
   workflow_dispatch:
-  push:
-    tags:
-      - "v*"
   # El nightly queda documentado pero apagado; agendarlo es decision del dueno.
   # schedule:
   #   - cron: "0 8 * * 1"
