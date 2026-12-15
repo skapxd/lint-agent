@@ -28,6 +28,8 @@ export class UsersController {
 
 Es **type-aware**: resuelve el tipo de retorno real del método (anotado o inferido) hasta el `Result` de `@skapxd/result`, así que devolver el Result por indirección tampoco escapa. Solo aplica a clases con `@Controller` (configurable con `controllerDecoratorNames` para decoradores propios); los services retornan Result con orgullo — ese es el dominio.
 
+**oxlint**: grupo C, corre en ESLint con `configs.oxlintCompanion` porque consulta el checker de TypeScript ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

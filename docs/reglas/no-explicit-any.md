@@ -20,6 +20,8 @@ function formatUser(user: User): string {
 
 Bajo el capó es `@typescript-eslint/no-explicit-any` ([doc original](https://typescript-eslint.io/rules/no-explicit-any/)) re-registrada bajo nuestro namespace con mensajes que enseñan (ver `skapxd/no-impossible-branch` para el patrón). Los presets tipados activan este nombre, no el original.
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/no-explicit-any` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

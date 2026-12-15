@@ -78,6 +78,8 @@ Opciones:
 | A4 | La función densa conserva una unidad con nombre, pero necesita declarar el modelo mental para que la responsabilidad sea navegable. |
 | A5 | La intención se declara; el lector no debe inferirla desde una lista larga de literales y ramas. |
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/dense-function-requires-comment` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

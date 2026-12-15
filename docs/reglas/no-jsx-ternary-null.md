@@ -27,6 +27,8 @@ match(state)
 
 > **Nota de migración (v7.3.0).** El `messageId` no cambia, pero esto **endurece la detección**: código que antes pasaba el lint (`cond ? <X/> : undefined`) ahora se marca. Al actualizar desde una versión que solo detectaba `null`, puede aflorar en proyectos que ya tenían la regla en `error` (preset react). El fix es el mismo que para `null` (`cond && <X/>`, o `match().exhaustive()` si esconde un estado). Si la rama `undefined` generara ruido, se puede acotar a `null` desde el helper `rendersNothing` de la regla, pero la decisión por defecto es cubrir el nullish completo.
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/no-jsx-ternary-null` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

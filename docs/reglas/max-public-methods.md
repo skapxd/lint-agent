@@ -23,6 +23,8 @@ No cuentan: constructor, getters/setters, `private`/`protected`, `#privados` y e
 
 El preset `nest` además la **apaga en `*.controller.ts` y `*.gateway.ts`**: ahí la forma la dicta el framework (un método por ruta/evento) y el límite no aporta semántica. El mensaje de error es un playbook de refactor completo (nombres semánticos, extracción de estado compartido, actualización del módulo y los imports) pensado para que un agente lo ejecute solo.
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/max-public-methods` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

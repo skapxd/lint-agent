@@ -20,6 +20,8 @@ const displayName = user.name?.toUpperCase() ?? "Usuario sin nombre";
 
 La excepción legítima vive en los tests: el `!` sobre un fixture cuya existencia el propio test garantiza es el arrange, no una mentira — por eso `nest/tests` la apaga en specs. Bajo el capó es `@typescript-eslint/no-non-null-assertion` ([doc original](https://typescript-eslint.io/rules/no-non-null-assertion/)) re-registrada con mensajes propios.
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/no-non-null-assertion` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

@@ -64,6 +64,8 @@ Opciones: `allowFilePatterns`, `controllerDecoratorNames`, `checkedDecorators`, 
 
 Sin autofix: mover campos a DTOs, elegir validadores y preservar compatibilidad de contratos HTTP es una decisión de dominio, no una edición mecánica segura.
 
+**oxlint**: grupo C, corre en ESLint con `configs.oxlintCompanion` porque consulta el checker de TypeScript ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

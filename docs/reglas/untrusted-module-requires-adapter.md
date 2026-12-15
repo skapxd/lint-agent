@@ -28,6 +28,8 @@ import { readWorkbook } from "@/lib/xlsx-adapter"; // ✅ frontera anticorrupcio
 
 Sin `modules` declarados la regla es inerte: el inventario de sospechosos es una decisión del proyecto, no una adivinanza del linter (axioma A5).
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/untrusted-module-requires-adapter` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

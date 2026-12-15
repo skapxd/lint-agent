@@ -31,6 +31,8 @@ Opciones: `allowFilePatterns`, `controllerDecoratorNames`, `gatewayDecoratorName
 
 Sin autofix: decidir si una clase debe marcarse con `@UseCase` o si hay que extraer un use-case nuevo cambia arquitectura, no sintaxis.
 
+**oxlint**: grupo C, corre en ESLint con `configs.oxlintCompanion` porque consulta el checker de TypeScript ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

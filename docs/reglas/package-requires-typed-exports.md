@@ -29,6 +29,8 @@ Si la regla **no encuentra un `package.json` legible** subiendo desde el archivo
 
 Dogfood: esta regla nació reportando a este mismo repo — nuestros `exports` tenían el bug y el lint no volvió a verde hasta corregirlos.
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/package-requires-typed-exports` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

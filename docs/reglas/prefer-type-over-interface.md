@@ -16,6 +16,8 @@ type UserState = { status: "idle" } | { status: "loading" };
 
 Bajo el capó es `@typescript-eslint/consistent-type-definitions` ([doc original](https://typescript-eslint.io/rules/consistent-type-definitions/)) re-registrada con un nombre que declara la opinión (como los demás `prefer-*`). Ojo si la activas suelta: el default upstream prefiere `interface` — los presets la pasan como `["error", "type"]`.
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/prefer-type-over-interface` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

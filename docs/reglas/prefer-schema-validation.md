@@ -51,6 +51,8 @@ Opciones:
 
 Esta activa como `error` en los presets tipados. El autofix no existe porque traducir una forma manual a schema es diseño, no una transformación mecánica.
 
+**oxlint**: grupo C, corre en ESLint con `configs.oxlintCompanion` porque consulta el checker de TypeScript ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

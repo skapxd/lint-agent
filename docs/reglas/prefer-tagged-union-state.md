@@ -47,6 +47,8 @@ Este detector caza lo que los nombres no ven (estados con nombres exóticos o en
 
 Sobre la detección por nombres (formas A y B): es deliberadamente el escalón más bajo de evidencia del paquete — para un tipo *declarado* no hay comportamiento que observar y el nombre es la única señal disponible. El **tipo del campo de error no importa** (`Error`, `string`, código numérico, otro boolean — `isSyncing` + `hasError` es la peor forma): la enfermedad es la coexistencia. Los **callbacks** quedan excluidos (`onError?: (e) => void`, miembros de tipo función): un handler no es estado. `loadingPatterns`/`errorPatterns` ajustan las convenciones. Cierra el círculo con el resto del paquete: la unión discriminada es a los estados lo que `Result` es a los errores, y `prefer-ts-pattern` te espera con el `match().exhaustive()` al otro lado.
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/prefer-tagged-union-state` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

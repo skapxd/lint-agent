@@ -40,6 +40,8 @@ Opciones:
 
 Está activa como `error` en las reglas base y, por lo tanto, en los presets que las heredan.
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/prefer-node-protocol-for-builtins` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

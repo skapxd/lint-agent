@@ -23,6 +23,8 @@ class ConnectedSocket {
 
 (La variante funcional: la unión discriminada de `prefer-tagged-union-state`, consumida con `match()`.) Solo aplica al **estado propio** (`this.<prop>`) en métodos de clase — validar argumentos o inputs externos es otro territorio (DTOs, `Result`). Un `if` sobre `this` que retorna temprano sin lanzar tampoco se toca. Nota la sinergia con `class-properties-require-readonly`: el flag mutable que este guard necesita ya era ilegal — las dos reglas empujan juntas hacia las transiciones que retornan instancias nuevas.
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/no-runtime-state-guard` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

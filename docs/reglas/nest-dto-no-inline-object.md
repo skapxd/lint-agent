@@ -33,6 +33,8 @@ La regla es sintáctica: mira la anotación de tipo y los argumentos inline de `
 
 Sin autofix: extraer una clase DTO necesita nombre, ubicación y decoradores por campo.
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/nest-dto-no-inline-object` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

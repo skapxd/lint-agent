@@ -27,6 +27,8 @@ export class UsersController {
 
 La detección compara contra los **imports reales de `@nestjs/swagger`** del archivo: un decorador propio que se llame `ApiOperation` no se toca. Solo aplica dentro de clases `@Controller`.
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/nest-no-swagger-in-controllers` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

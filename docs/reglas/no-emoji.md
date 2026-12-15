@@ -17,6 +17,8 @@ No revisa comentarios: un emoji en un comentario no llega al navegador. Para exi
 }]
 ```
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/no-emoji` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

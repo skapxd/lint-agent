@@ -29,6 +29,8 @@ Un type predicate descriptivo largo como `isPublicClassMethod` **es legítimo**:
 
 **Está en las reglas base** — y es la más invasiva del catálogo: la calibración contra 4 proyectos reales (2026-06-12) midió 473/95/308 hallazgos en tres backends NestJS en producción y 44 en un front pequeño (señal genuina en la muestra revisada a mano). En un proyecto existente, trátala con el playbook de adopción: entra apagada en la lista de pendientes y se enciende por carpetas, nombrando con criterio — el valor de la regla son los nombres, y un nombre autogenerado la traiciona. Este mismo repo la tiene en su lista de pendientes (245 condiciones heredadas) — la regla nació subiendo la vara que su propio código aún está alcanzando.
 
+**oxlint**: grupo C, corre en ESLint con `configs.oxlintCompanion` porque consulta el checker de TypeScript ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

@@ -43,6 +43,8 @@ export default [
 
 No tiene autofix. Mover la captura a la frontera correcta exige cambiar firmas, propagación de `Result` y manejo de error en la capa consumidora.
 
+**oxlint**: grupo C, corre en ESLint con `configs.oxlintCompanion` porque consulta el checker de TypeScript ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

@@ -26,6 +26,8 @@ Detalle útil con `React.lazy` (que espera `{ default }`): no hace falta volver 
 const Card = lazy(() => import("./card").then((m) => ({ default: m.Card })));
 ```
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/no-default-export` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

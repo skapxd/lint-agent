@@ -14,6 +14,7 @@ src/
 ├── constants/          ← convenciones de frameworks (entrypoints, hooks, stems)
 ├── shared/             ← reglas base + presets base/backend/frontend/package + strict
 ├── nest/ next/ astro/  ← presets por framework
+├── oxlint/             ← presets de oxlint derivados de los de ESLint (dist/oxlint/<preset>.oxlintrc.json)
 └── utils/              ← un util por archivo, agrupados por dominio:
     ├── ast/               lectura estructural del AST
     ├── async/             awaits y AbortSignal
@@ -22,6 +23,7 @@ src/
     ├── naming/            kebab/pascal case
     ├── nest/              decoradores y nest-cli.json
     ├── options/           lectura tipada de las opciones de cada regla
+    ├── oxlint/            traduccion de presets de ESLint a oxlint y su complemento
     ├── project/           filesystem del proyecto (package.json, tsconfig)
     ├── react/             JSX, hooks, useState
     ├── result/            el corazón: detección type-aware de @skapxd/result

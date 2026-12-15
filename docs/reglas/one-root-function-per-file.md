@@ -33,6 +33,8 @@ payment-gateway/
 
 En archivos de convención de Next.js (`route.ts`, `page.tsx`, `layout.tsx`, etc.) no sugiere estructuras inválidas. Mantiene el entrypoint requerido y sugiere helpers al lado.
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/one-root-function-per-file` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

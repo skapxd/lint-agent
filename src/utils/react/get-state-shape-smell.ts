@@ -38,10 +38,8 @@ export function getStateShapeSmell(
     // legítimo, no un campo de error conviviendo con el flag.
     const isCallback =
       /^on[A-Z]/.test(name) ||
-      (
-        typeAnnotation !== undefined &&
-        typeAnnotation.typeAnnotation.type === "TSFunctionType"
-      );
+      // `?.`: oxlint representa la anotacion ausente con `null`.
+      typeAnnotation?.typeAnnotation.type === "TSFunctionType";
 
     if (isCallback) {
       continue;

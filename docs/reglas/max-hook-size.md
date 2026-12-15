@@ -51,6 +51,8 @@ Opciones (los presets `frontend` y `next` usan `maxLines: 120`, `maxUseState: 1`
 }]
 ```
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/max-hook-size` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

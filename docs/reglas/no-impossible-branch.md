@@ -14,6 +14,8 @@ El mensaje de error enseña la lección completa: **si la comprobación hace fal
 
 Bajo el capó es `@typescript-eslint/no-unnecessary-condition` ([doc original](https://typescript-eslint.io/rules/no-unnecessary-condition/)) **re-registrada bajo nuestro namespace**: mismo motor y mismas opciones, pero con un nombre que dice lo que defiende (axioma A1: los estados imposibles son irrepresentables — es la generalización type-aware de `no-runtime-state-guard`) y mensajes en español que explican el fix en vez del críptico "Unnecessary conditional". Los presets tipados activan este nombre y **no** el original: una sola fuente de verdad para configurarla, silenciarla o buscarla.
 
+**oxlint**: grupo B, el preset de oxlint activa la nativa `typescript/no-unnecessary-condition` con las mismas opciones ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

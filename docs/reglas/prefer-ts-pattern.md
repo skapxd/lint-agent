@@ -13,6 +13,8 @@ const label = match(status)
   .exhaustive();
 ```
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/prefer-ts-pattern` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

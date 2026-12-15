@@ -11,6 +11,8 @@ class Connection {
 
 Si algo es un dato, es una propiedad `readonly`; si algo es comportamiento, es un método explícito que cuenta en la superficie pública. No hay tercera categoría.
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/no-accessors` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

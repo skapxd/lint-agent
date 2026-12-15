@@ -59,6 +59,8 @@ Lo mismo vía alias (`const e = result.error; setFeedback(e.message)` no basta) 
 
 Type-aware como su hermana: solo aplica a Results reales de `@skapxd/result`, con las mismas cinco formas de guard.
 
+**oxlint**: grupo C, corre en ESLint con `configs.oxlintCompanion` porque consulta el checker de TypeScript ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

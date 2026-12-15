@@ -24,11 +24,21 @@ createRuleTester().run(
         options: [{ anchorFilePatterns: ["**/src/main.ts"] }],
       },
       {
-        // fallback: un proyecto SIN archivo ancla (Astro, librerias) no se
-        // queda sin guardian — reporta el primer archivo del run
+        // un proyecto SIN archivo ancla (Astro, librerias) no se queda sin
+        // guardian: reporta el archivo que elige el tsconfig, el primero en
+        // orden alfabetico prefiriendo src/ (no el primero del run: en oxlint
+        // ese orden depende del hilo)
         code: "export const helper = 1;",
         errors: [{ messageId: "missingStrictFlags" }],
         filename: "tests/fixtures/ts-loose-anchorless/src/lib/helper.ts",
+        options: [{ anchorFilePatterns: ["**/src/main.ts"] }],
+      },
+      {
+        // tsconfig de solucion (`files: []` + references, como Vite): elige
+        // entre los archivos de los proyectos referenciados
+        code: "export const alpha = 1;",
+        errors: [{ messageId: "missingStrictFlags" }],
+        filename: "tests/fixtures/ts-solution-anchorless/src/alpha.ts",
         options: [{ anchorFilePatterns: ["**/src/main.ts"] }],
       },
     ],
@@ -49,6 +59,24 @@ createRuleTester().run(
       {
         code: "export const helper = 1;",
         filename: "tests/fixtures/ts-loose/src/utils/helper.ts",
+        options: [{ anchorFilePatterns: ["**/src/main.ts"] }],
+      },
+      // sin ancla, los archivos que el tsconfig no elige callan aunque se
+      // linteen antes que el elegido: un solo aviso por proyecto
+      {
+        code: "export const zeta = 1;",
+        filename: "tests/fixtures/ts-loose-anchorless/src/lib/zeta.ts",
+        options: [{ anchorFilePatterns: ["**/src/main.ts"] }],
+      },
+      // `scripts/build.ts` ordena antes que `src/`, pero se prefiere src/
+      {
+        code: "export const build = 1;",
+        filename: "tests/fixtures/ts-loose-anchorless/scripts/build.ts",
+        options: [{ anchorFilePatterns: ["**/src/main.ts"] }],
+      },
+      {
+        code: "export const beta = 1;",
+        filename: "tests/fixtures/ts-solution-anchorless/src/beta.ts",
         options: [{ anchorFilePatterns: ["**/src/main.ts"] }],
       },
       // fallback en proyecto sin ancla pero con tsconfig implacable: silencio

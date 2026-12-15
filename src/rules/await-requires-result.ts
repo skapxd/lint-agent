@@ -4,6 +4,7 @@ import { getAwaitScopeName } from "#/utils/ast/get-await-scope-name";
 import { getEnclosingTrySafeCall } from "#/utils/result/get-enclosing-try-safe-call";
 import { getTrySafeAwaitSuggestion } from "#/utils/suggestions/get-try-safe-await-suggestion";
 import { getTypeContext } from "#/utils/type-aware/get-type-context";
+import { missingTypeInformationMessage } from "#/constants/missing-type-information-message";
 import { isClassDecoratedBySkapxdNest } from "#/utils/nest/is-class-decorated-by-skapxd-nest";
 import { isSkapxdResultOrPromiseResultExpression } from "#/utils/result/is-skapxd-result-or-promise-result-expression";
 import { isSymbolFromSkapxdResult } from "#/utils/result/is-symbol-from-skapxd-result";
@@ -21,6 +22,7 @@ export const awaitRequiresResult: RuleModule = {
             "Exige que todo await resuelva en un Result, trySafe, o un @UseCase real de @skapxd/nest como frontera de aplicacion.",
         },
         messages: {
+          missingTypeInformation: missingTypeInformationMessage,
           awaitWithoutResult:
             "El await dentro de `{{name}}` no resuelve en un Result. Mejor opcion: extrae la operacion a una funcion que retorne Promise<Result<...>> y modela ahi los errores de dominio con `{ type, message, cause }` (el trySafe vive dentro de esa funcion). Alternativa: envuelvela aqui mismo: `{{suggestion}}`. En ambos casos, consume el Result con `match()` de ts-pattern.",
         },
@@ -52,29 +54,42 @@ export const awaitRequiresResult: RuleModule = {
         const sourceCode = context.sourceCode ?? context.getSourceCode();
         const typeContext = getTypeContext(context);
 
-        // Una llamada protege el await solo si es trySafe de @skapxd/result.
-        // Con info de tipos se verifica por símbolo; sin ella, el nombre basta.
+        // Sin checker la regla no distingue un await sobre Promise<Result> (o
+        // un @UseCase) de uno crudo: reportaria cada await como falso positivo.
+        // Un solo aviso por archivo, en el primer await que vigila (#220).
+        if (!typeContext) {
+          let hasReportedMissingTypes = false;
+
+          return {
+            AwaitExpression(node: TSESTree.AwaitExpression) {
+              const isSilenced = hasReportedMissingTypes ||
+                matchesAnyGlob(filename, options.allowFilePatterns);
+              if (isSilenced) {
+                return;
+              }
+
+              hasReportedMissingTypes = true;
+              context.report({ messageId: "missingTypeInformation", node });
+            },
+          };
+        }
+
+        // Las funciones declaradas no heredan el narrowing: se fija aqui.
+        const activeTypeContext = typeContext;
+
+        // Una llamada protege el await solo si es trySafe de @skapxd/result,
+        // verificado por símbolo.
         function isSkapxdTrySafe(callNode: TSESTree.CallExpression | null) {
           if (!callNode) {
             return false;
           }
 
-          if (!typeContext) {
-            return true;
-          }
+          const symbol = activeTypeContext.services.getSymbolAtLocation(callNode.callee);
 
-          const symbol = typeContext.services.getSymbolAtLocation(callNode.callee);
-
-          return Boolean(symbol && isSymbolFromSkapxdResult(symbol, typeContext));
+          return Boolean(symbol && isSymbolFromSkapxdResult(symbol, activeTypeContext));
         }
 
         function awaitsUseCaseCall(node: TSESTree.AwaitExpression) {
-          const activeTypeContext = typeContext;
-          const lacksTypeContext = !activeTypeContext;
-          if (lacksTypeContext) {
-            return false;
-          }
-
           const arg = node.argument;
           const isCallExpression = arg.type === "CallExpression";
           if (!isCallExpression) {
@@ -128,8 +143,8 @@ export const awaitRequiresResult: RuleModule = {
 
             // Si lo awaiteado ya es Result/Promise<Result> de @skapxd/result,
             // los errores ya están modelados y trySafe sería redundante.
-            const awaitsSkapxdResult = typeContext &&
-              isSkapxdResultOrPromiseResultExpression(node.argument, typeContext);
+            const awaitsSkapxdResult =
+              isSkapxdResultOrPromiseResultExpression(node.argument, activeTypeContext);
             if (
               awaitsSkapxdResult
             ) {

@@ -22,6 +22,8 @@ También acepta una única función, una única clase, un conjunto de overloads 
 
 No tiene opciones ni autofix. `one-root-function-per-file` permanece exportada para configuraciones explícitas, pero no se activa junto a esta regla en ningún preset.
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/one-root-unit-per-file` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

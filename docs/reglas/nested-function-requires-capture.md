@@ -47,6 +47,8 @@ const adder = (left: number) => (right: number) => left + right; // ✅ factory
 
 **Presets.** Activa como `error` en `shared`/`base-rules`; la heredan todos los presets compartidos. La regla es agnostica al framework: solo usa AST y scope lexico para decidir si hay captura local.
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/nested-function-requires-capture` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

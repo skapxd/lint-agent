@@ -33,6 +33,8 @@ El boolean de capture (`addEventListener("x", fn, true)`) se reporta siempre: no
 
 `effectNames` permite cubrir wrappers propios (`["useEffect", "useLayoutEffect", "useIsomorphicEffect"]`).
 
+**oxlint**: grupo C, corre en ESLint con `configs.oxlintCompanion` porque consulta el checker de TypeScript ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

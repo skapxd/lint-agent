@@ -28,6 +28,8 @@ Se eximen los idiomáticos que no cargan intención de dominio por sí solos: `-
 
 Está activa como `error` en `shared`/`base-rules`; la heredan todos los presets compartidos. No necesita información de tipos.
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/no-magic-numbers` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)
