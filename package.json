@@ -111,7 +111,7 @@
   "dependencies": {
     "@clack/prompts": "^1.5.1",
     "@skapxd/result": "^2.0.1",
-    "@toon-format/toon": "^2.3.0",
+    "@toon-format/toon": "^2.3.1",
     "picocolors": "^1.1.1",
     "picomatch": "^4.0.4"
   },
@@ -124,17 +124,17 @@
     "@skapxd/nest": "^0.2.0",
     "@types/node": "26.1.0",
     "@types/picomatch": "^4.0.3",
-    "@typescript-eslint/rule-tester": "^8.60.1",
-    "@typescript-eslint/utils": "8.62.1",
-    "@vitest/coverage-v8": "4.1.9",
-    "eslint": "10.6.0",
+    "@typescript-eslint/rule-tester": "^8.76.0",
+    "@typescript-eslint/utils": "8.76.0",
+    "@vitest/coverage-v8": "4.1.12",
+    "eslint": "10.17.0",
     "jiti": "^2.7.0",
     "oxlint": "1.98.0",
     "oxlint-tsgolint": "7.0.2009",
     "tsup": "8.5.1",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.62.1",
-    "vitest": "4.1.9"
+    "typescript-eslint": "8.76.0",
+    "vitest": "4.1.12"
   },
   "repository": {
     "type": "git",
