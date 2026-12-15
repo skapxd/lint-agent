@@ -1,8 +1,9 @@
 import type { TSESTree } from "@typescript-eslint/utils";
-import { dirname, resolve } from "node:path";
+import { dirname, normalize, resolve } from "node:path";
+import { anchorFileExists } from "#/utils/project/anchor-file-exists";
 import { findProjectFile } from "#/utils/project/find-project-file";
 import { getStrictTsconfigOptions } from "#/utils/options/get-strict-tsconfig-options";
-import { isAnchorlessCheckRedundant } from "#/utils/project/is-anchorless-check-redundant";
+import { getTsconfigReportFile } from "#/utils/project/get-tsconfig-report-file";
 import { matchesAnyGlob } from "#/utils/matching/matches-any-glob";
 import { readResolvedTsconfig } from "#/utils/project/read-resolved-tsconfig";
 import type { RuleModule, RuleContext } from "#/utils/rule-authoring/rule-types";
@@ -60,19 +61,16 @@ export const requiresStrictTsconfig: RuleModule = {
           "tsconfig.json",
         );
 
-        // Fallback para proyectos sin entrypoint clasico (Astro, librerias):
-        // si el proyecto SI tiene un archivo ancla, el reporte le pertenece a
-        // ese archivo; si no, reporta el primer archivo del run y los demas
-        // callan.
-        const usesRedundantAnchorlessCheck = !isAnchor &&
-          isAnchorlessCheckRedundant(
-            tsconfigPath,
-            context.cwd ?? process.cwd(),
-            options.anchorFilePatterns,
-          );
-        if (
-          usesRedundantAnchorlessCheck
-        ) {
+        // Un aviso por proyecto, siempre en el mismo archivo: el ancla si
+        // existe; si no, el archivo que el tsconfig elige (el primero en
+        // orden alfabetico, prefiriendo src/). Sin tsconfig del que elegir,
+        // cada archivo avisa. Nada depende del orden del run (#220).
+        const projectRoot = tsconfigPath ? dirname(tsconfigPath) : context.cwd ?? process.cwd();
+        const reportFile = tsconfigPath ? getTsconfigReportFile(tsconfigPath) : null;
+        const isElectedReportFile = reportFile === null || reportFile === normalize(absoluteFilename);
+        const ownsProjectReport = isAnchor ||
+          (!anchorFileExists(projectRoot, options.anchorFilePatterns) && isElectedReportFile);
+        if (!ownsProjectReport) {
           return;
         }
 

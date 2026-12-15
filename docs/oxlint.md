@@ -51,7 +51,6 @@ Cada ficha de [docs/reglas/](./reglas/README.md) dice en qué grupo está su reg
 ## Qué cambia respecto a ESLint
 
 - Las reglas del grupo B reportan con el mensaje de oxlint, no con el de Lint Agent: el hallazgo es el mismo, pero el texto no enseña el fix con `unknown`, `trySafe` ni schemas. La ficha de cada regla conserva esa guía.
-- `requires-strict-tsconfig` en un proyecto sin archivo ancla (`src/index.ts`, `src/main.ts` o los de `anchorFilePatterns`) puede reportar en más de un archivo, y no siempre en el mismo: oxlint reparte los archivos entre varios hilos. Con un archivo ancla reporta una sola vez, sobre el ancla, igual que en ESLint.
 - Una regla del grupo B cargada desde el plugin JS en oxlint, o en ESLint sin `parserOptions.projectService`, reporta un único `missingTypeInformation` por archivo en lugar de hallazgos: sin tipos no puede decidir. `await-requires-result` hace lo mismo en el primer `await` del archivo.
 
 ---

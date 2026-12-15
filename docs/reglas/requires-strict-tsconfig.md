@@ -1,6 +1,6 @@
 ### `skapxd/requires-strict-tsconfig`
 
-Todo el sistema descansa en que el compilador pueda hacer irrepresentables los estados inválidos — y eso exige un `tsconfig` implacable. Esta regla lee el `tsconfig.json` **real** del proyecto (con la API de TypeScript: soporta JSONC y resuelve la cadena de `extends`) y exige los flags, reportando una vez por proyecto: si existe un archivo ancla (`anchorFilePatterns`, default `src/main.ts(x)`/`src/index.ts(x)`), el reporte le pertenece a ese archivo; si el proyecto no tiene entrypoint clásico (Astro, librerías), reporta sobre el primer archivo del run y los demás callan — un proyecto sin ancla no se queda sin guardián:
+Todo el sistema descansa en que el compilador pueda hacer irrepresentables los estados inválidos — y eso exige un `tsconfig` implacable. Esta regla lee el `tsconfig.json` **real** del proyecto (con la API de TypeScript: soporta JSONC y resuelve la cadena de `extends`) y exige los flags, reportando una vez por proyecto: si existe un archivo ancla (`anchorFilePatterns`, default `src/main.ts(x)`/`src/index.ts(x)`), el reporte le pertenece a ese archivo; si el proyecto no tiene entrypoint clásico (Astro, librerías), reporta sobre el primer archivo que incluye el `tsconfig` en orden alfabético, prefiriendo los de `src/` (en un `tsconfig` de solución, como el de Vite, elige entre los proyectos que referencia), y los demás callan. Ese archivo es el mismo en cada corrida y en ESLint y oxlint. Si no entra en el lint (por ejemplo, al lintear solo archivos cambiados), no sale el aviso: declara un ancla en `anchorFilePatterns` para fijarlo:
 
 - `strict` — sin él, el sistema de tipos está apagado a medias.
 - `noImplicitReturns` — una rama que sale sin valor deja de ser silenciosa (la pareja en compilación de `no-else`).
@@ -60,7 +60,7 @@ test("un pedido cancelado no puede tener trackingId", () => {
 });
 ```
 
-**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/requires-strict-tsconfig`. Sin archivo ancla puede reportar en más de un archivo, porque oxlint reparte los archivos entre hilos ([oxlint](../oxlint.md)).
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/requires-strict-tsconfig` ([oxlint](../oxlint.md)).
 
 ---
 
