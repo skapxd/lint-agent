@@ -1,4 +1,4 @@
-import { execFileSync, spawnSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
@@ -67,13 +67,22 @@ describe("clasificacion de reglas para oxlint", () => {
     }
   });
 
-  it("las nativas de oxlint existen en `oxlint --rules`", () => {
-    const listedRules = execFileSync(process.execPath, [oxlintBin, "--rules"], { encoding: "utf8" });
+  it("oxlint reconoce todas las nativas", () => {
+    // oxlint rechaza la config con "Rule ... not found" si un nombre no
+    // existe. Mas estable que leer `oxlint --rules`, que en CI sale vacio.
+    const configDir = mkdtempSync(path.join(tmpdir(), "skapxd-oxlint-rules-"));
+    const nativeRules = Object.fromEntries(Object.values(oxlintNativeRuleNames).map((nativeName) => [nativeName, "error"]));
+    writeFileSync(path.join(configDir, ".oxlintrc.json"), JSON.stringify({ rules: nativeRules }));
+    writeFileSync(path.join(configDir, "empty.ts"), "export {};\n");
 
-    for (const nativeName of Object.values(oxlintNativeRuleNames)) {
-      const [scope, ruleName] = nativeName.split("/");
-      expect(listedRules).toMatch(new RegExp(`${scope}\\s+${ruleName}\\b`));
-    }
+    const { status, stderr, stdout } = spawnSync(process.execPath, [oxlintBin, "empty.ts"], {
+      cwd: configDir,
+      encoding: "utf8",
+    });
+    rmSync(configDir, { force: true, recursive: true });
+
+    expect(`${stdout}${stderr}`).not.toMatch(/not found/);
+    expect(status).toBe(0);
   });
 });
 
