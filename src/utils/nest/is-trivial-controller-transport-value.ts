@@ -51,8 +51,7 @@ export function isTrivialControllerTransportValue(
       const isStaticDataProperty = property.type === "Property" &&
         property.kind === "init" &&
         !property.computed &&
-        !property.method &&
-        property.value.type !== "AssignmentPattern";
+        !property.method;
 
       const isTrivialProperty = isStaticDataProperty &&
         isTrivialControllerTransportValue(property.value);
