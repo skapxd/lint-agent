@@ -4,8 +4,10 @@ import { isAstNode } from "./is-ast-node";
 // inicializador literal (isProcessing = false).
 export function memberIsBoolean(member: TSESTree.PropertyDefinition | TSESTree.TSPropertySignature) {
   const typeAnnotation = member.typeAnnotation;
-  const isTSBooleanKeywordNode = typeAnnotation !== undefined &&
-    typeAnnotation.typeAnnotation.type === "TSBooleanKeyword";
+  // `?.` y no `!== undefined`: oxlint representa la anotacion ausente con
+  // `null` (ESTree), typescript-eslint con `undefined`.
+  const isTSBooleanKeywordNode =
+    typeAnnotation?.typeAnnotation.type === "TSBooleanKeyword";
   if (isTSBooleanKeywordNode) {
     return true;
   }

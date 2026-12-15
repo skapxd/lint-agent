@@ -323,7 +323,7 @@ createRuleTester().run("max-class-size", maxClassSize, {
     createClassWithLines(150),
     {
       code: [
-        ...Array(200).fill("const value = 1;"),
+        ...Array.from({ length: 200 }, (_, index) => `const value${index} = 1;`),
         "class SmallClass {",
         "  execute() {}",
         "}",
