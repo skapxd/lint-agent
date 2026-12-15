@@ -60,7 +60,7 @@ test("un pedido cancelado no puede tener trackingId", () => {
 });
 ```
 
-**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/requires-strict-tsconfig` ([oxlint](../oxlint.md)).
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/requires-strict-tsconfig`. Sin archivo ancla puede reportar en más de un archivo, porque oxlint reparte los archivos entre hilos ([oxlint](../oxlint.md)).
 
 ---
 
