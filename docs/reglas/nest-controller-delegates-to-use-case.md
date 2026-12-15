@@ -55,6 +55,8 @@ Opciones: `allowFilePatterns`, `controllerDecoratorNames`, `httpMethodDecoratorN
 
 Sin autofix: extraer un caso de uso cambia arquitectura, dependencias y tests. La regla está registrada como opt-in; el issue [#191](https://github.com/skapxd/lint-agent/issues/191) conserva la decisión pendiente de activarla en `skapxd/nest/base` después de revisar las mediciones. Si entra, la doctrina del repo exige `error`, nunca `warn`.
 
+**oxlint**: grupo C, corre en ESLint con `configs.oxlintCompanion` porque consulta el checker de TypeScript ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

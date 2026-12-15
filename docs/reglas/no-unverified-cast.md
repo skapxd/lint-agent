@@ -38,6 +38,8 @@ Puedes eximir archivos frontera con `allowFilePatterns` mientras la frontera se 
 ],
 ```
 
+**oxlint**: grupo B, el preset de oxlint activa la nativa `typescript/no-unsafe-type-assertion` con las mismas opciones ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

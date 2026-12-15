@@ -29,6 +29,8 @@ Opciones:
 
 - `allowFilePatterns: string[]` — globs de archivos exentos (scripts de build, fronteras transversales genuinas donde cualquier fallo se traduce a un mismo output).
 
+**oxlint**: grupo C, corre en ESLint con `configs.oxlintCompanion` porque consulta el checker de TypeScript ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

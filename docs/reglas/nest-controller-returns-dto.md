@@ -87,6 +87,8 @@ Opciones: `allowFilePatterns`, `controllerDecoratorNames`, `dtoLayerSource`, `ga
 
 Sin autofix: elegir el DTO correcto es una decisión de contrato HTTP, no una edición mecánica segura.
 
+**oxlint**: grupo C, corre en ESLint con `configs.oxlintCompanion` porque consulta el checker de TypeScript ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

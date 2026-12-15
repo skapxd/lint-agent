@@ -19,6 +19,8 @@ rules: {
 
 Revisa imports estáticos (`import`), re-exports (`export ... from`) e imports dinámicos (`import(...)`). El remedio habitual es un alias de ruta (`@/...`) o acercar el módulo a quien lo usa.
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/no-deep-relative-imports` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

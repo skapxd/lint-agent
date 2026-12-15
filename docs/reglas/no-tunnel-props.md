@@ -31,6 +31,8 @@ Las salidas que sugiere el mensaje — **el criterio para elegir**: si lo que vi
 
 No cuenta como reenvío: usar la prop (`<h2>{title}</h2>`), derivar datos (`title={game.title}`), o pasarla a un elemento **nativo** (`value={value}` en un `<input>` es la frontera con el DOM). Para wrappers legítimos de un design system, exime props por nombre (`allowPropPatterns: ["^className$"]`) o archivos completos (`allowFilePatterns`).
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/no-tunnel-props` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

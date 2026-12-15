@@ -63,6 +63,8 @@ rules: {
 
 **Presets.** Activa como `error` en `frontend`, `next/react` y `astro/react` con los defaults actuales (`minPatternNodes: 2`, `minClasses: 4`, `minRepetitions: 3`). No se pasa configuración en los presets: usan los defaults de la regla.
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/repeated-jsx-requires-component` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

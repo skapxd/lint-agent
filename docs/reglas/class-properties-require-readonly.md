@@ -27,6 +27,8 @@ La mutación inherente (la conexión de un socket que se reemplaza al reconectar
 - **Capa de persistencia ⚠️ exención POR PROPIEDAD, no por archivo**: una propiedad decorada por el ORM (`@Prop` de `@nestjs/mongoose`, `@Column` y compañía de `typeorm` — verificados contra los imports reales, `ormModuleSources` configurable) le pertenece al ORM y a su modelo de mutación (`doc.campo = x; await doc.save()` no compila contra readonly). La precisión importa: una propiedad **sin** `@Prop` dentro de un `*.schema.ts` es estado de clase normal (campos virtuales, caches) y sí exige `readonly` — la exención por nombre de archivo la habría silenciado.
 - **Cuidado con los TIPOS array readonly** (`tags: readonly string[]`, `ReadonlyArray<T>`): el plugin de `@nestjs/swagger` degrada su inferencia con ellos ([nestjs/swagger#2413](https://github.com/nestjs/swagger/issues/2413)). Esta regla exige el modificador en la *propiedad* (`readonly tags: string[]`), que es inocuo para el plugin — no uses los tipos array readonly en DTOs.
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/class-properties-require-readonly` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

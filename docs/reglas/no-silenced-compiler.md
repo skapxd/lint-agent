@@ -18,6 +18,8 @@ Cuando la descripción de un `@ts-expect-error` **no cumple el formato** exigido
 
 La puerta que queda abierta, a propósito: `@ts-expect-error` **con descripción**. Es la forma legítima de testear que un estado inválido de verdad NO compila (la otra mitad son los tests de tipos con `expectTypeOf`, ver la sección de `requires-strict-tsconfig`) — y a diferencia de `@ts-ignore`, avisa cuando la supresión deja de hacer falta. Bajo el capó es `@typescript-eslint/ban-ts-comment` ([doc original](https://typescript-eslint.io/rules/ban-ts-comment/)) con un nombre que dice lo que defiende y mensajes propios.
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/no-silenced-compiler` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

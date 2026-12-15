@@ -18,6 +18,8 @@ export async function getUser(id: string): Promise<Result<User, UserError>> {
 
 Solo mira funciones async exportadas: un helper interno con un objeto `ok` cualquiera no es un contrato público y no se reporta.
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/no-ad-hoc-ok-result` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

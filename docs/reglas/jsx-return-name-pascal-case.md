@@ -14,6 +14,8 @@ function UserCard({ user }: { user: User }) {  // ✅ nombre de componente + pro
 
 Esta regla es la que mantiene honesto al resto del sistema React: las reglas de componentes detectan "componente" por nombre PascalCase, así que una función `renderX` que devuelve JSX escaparía de ellas. Esta la captura y fuerza el rename — y con el nombre corregido, las demás ya la ven.
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/jsx-return-name-pascal-case` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

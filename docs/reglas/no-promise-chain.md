@@ -14,6 +14,8 @@ Es **type-aware**: solo marca el `.then/.catch/.finally` cuando el receptor es u
 "skapxd/no-promise-chain": ["error", { methods: ["catch"] }]
 ```
 
+**oxlint**: grupo C, corre en ESLint con `configs.oxlintCompanion` porque consulta el checker de TypeScript ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

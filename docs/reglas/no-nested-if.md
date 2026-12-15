@@ -20,6 +20,8 @@ if (!response.ok && shouldReport) {
 
 No cuenta como anidación: la cadena `else if` (es secuencia, no anidación), y una función definida dentro del `if` (unidad cognitiva aparte). El propio código de este plugin se aplanó con retorno anticipado al activar la regla — cinco casos, todos quedaron más legibles.
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/no-nested-if` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

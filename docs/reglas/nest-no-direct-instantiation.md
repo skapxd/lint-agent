@@ -18,6 +18,8 @@ La robustez viene en capas:
 
 `allowedPatterns` (regex de sources) sigue disponible para convenciones propias. El preset la activa en `*.service.ts`.
 
+**oxlint**: grupo C, corre en ESLint con `configs.oxlintCompanion` porque consulta el checker de TypeScript ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

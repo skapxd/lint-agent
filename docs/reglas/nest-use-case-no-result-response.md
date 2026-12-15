@@ -39,6 +39,8 @@ Opciones: `allowFilePatterns`, `useCaseDecoratorNames` y `useCaseDecoratorSource
 
 Sin autofix: decidir que excepcion lanzar y como mapear el error de dominio no es una transformacion mecanica segura.
 
+**oxlint**: grupo C, corre en ESLint con `configs.oxlintCompanion` porque consulta el checker de TypeScript ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

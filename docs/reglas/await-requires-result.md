@@ -76,6 +76,8 @@ const result = await trySafe(async () => {
 
 Sirve para código de pegamento, pero deja el error sin modelar (`Result<T, unknown>`). Cuando la misma operación se repite o el error importa, el mensaje de la regla empuja hacia el camino 1.
 
+**oxlint**: grupo C, corre en ESLint con `configs.oxlintCompanion` porque consulta el checker de TypeScript ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

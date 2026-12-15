@@ -38,6 +38,8 @@ La V1 es AST-only y no cubre wrappers transparentes de TypeScript como `as` o `s
 | A5 | La intención compuesta se declara en la llamada; el lector no la reconstruye dentro de un callback anónimo. |
 | A6 | La detección usa posición y tipos AST, nunca nombres de APIs o frameworks. |
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/complex-inline-callback-requires-name` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

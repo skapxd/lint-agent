@@ -31,3 +31,5 @@ export function Card() {
 // get-node.ts
 export const fetchNode = () => {}; // ❌ el archivo esperado es fetch-node.ts
 ```
+
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/filename-matches-root-function` ([oxlint](../oxlint.md)).

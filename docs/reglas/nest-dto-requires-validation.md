@@ -41,6 +41,8 @@ Los tipos que class-validator modela mal no se escapan con `@Allow()` ni `unknow
 
 **El caso Multer** queda cubierto por el conjunto: el archivo llega como parámetro (`@UploadedFiles() files: Express.Multer.File[]`), nunca en un DTO validable; el schema multipart se documenta inline en el controller con `@ApiConsumes` + `@ApiBody` (permitidos por `nest-no-swagger-in-controllers`: la introspección no ve multipart); y si hay DTO de respuesta del upload, sus propiedades también declaran contrato o se eximen explícitamente por configuración. La validación del archivo en sí (tamaño, mimetype) va donde Nest la diseñó: `ParseFilePipe` en el parámetro, no class-validator.
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/nest-dto-requires-validation` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

@@ -27,6 +27,8 @@ Reconoce todas las formas del guard de Result fallido — `!result.ok`, `result.
 
 Esta regla es type-aware. Usa TypeScript parser services para confirmar que el valor del guard y `Result.err` vienen de `@skapxd/result`. Por eso funciona con aliases, re-exports y tipos inferidos, sin depender solo del nombre importado en el archivo. Su punto ciego histórico —el `Result.err` escondido en un `if` anidado— lo elimina `skapxd/no-nested-if` de raíz.
 
+**oxlint**: grupo C, corre en ESLint con `configs.oxlintCompanion` porque consulta el checker de TypeScript ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

@@ -60,6 +60,8 @@ test("un pedido cancelado no puede tener trackingId", () => {
 });
 ```
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/requires-strict-tsconfig` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

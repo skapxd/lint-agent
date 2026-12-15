@@ -53,6 +53,8 @@ Cada entrada declarada en `allowedLayerImports` reemplaza únicamente la políti
 
 La regla está activa como `error` en `skapxd/nest/base`. No tiene autofix ni suggestions: invertir una dependencia puede exigir crear puertos, mover contratos y ajustar providers, y una reescritura parcial sería incorrecta.
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/nest-layer-import-direction` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

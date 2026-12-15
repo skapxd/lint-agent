@@ -15,6 +15,8 @@ if (!result.ok) return Result.err({ cause: result.error, type: "DB_FAILED" });
 
 Se complementa con `result-error-requires-cause` (preservar la causa) y con `await-requires-result` (obligatoria en los presets tipados: cada `await` resuelve en un `Result`).
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/no-try-catch` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

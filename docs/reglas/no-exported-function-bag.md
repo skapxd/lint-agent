@@ -23,6 +23,8 @@ Sin autofix. Separar una bolsa de funciones exige decidir nombres semánticos, m
 
 **Presets.** Activa como `error` en `shared`/`base-rules`; la heredan `base`, `backend`, `frontend`, `package` y las bases de `nest`, `next` y `astro`. Es agnóstica al framework: decide por AST local y exportaciones, no por convenciones de nombres ni por tipos.
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/no-exported-function-bag` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

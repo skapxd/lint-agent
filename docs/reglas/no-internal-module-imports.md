@@ -38,6 +38,8 @@ Opciones:
 
 Esta activa como `error` en las reglas base. No tiene autofix: decidir que reexportar en el indice es una decision de API publica, no una reescritura mecanica segura.
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/no-internal-module-imports` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

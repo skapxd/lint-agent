@@ -16,6 +16,8 @@ app.useGlobalPipes(
 
 `new ValidationPipe()` sin opciones, con una faltante o con `transform: false` se reporta. Si las opciones llegan como variable, se resuelve por scope; un identifier irresoluble o un spread reciben el beneficio de la duda. `requiredPipeOptions` es configurable (p. ej. añadir `forbidNonWhitelisted`).
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/nest-validation-pipe-config` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

@@ -28,6 +28,8 @@ Sin autofix. Separar una bolsa local exige elegir nombres semánticos, reemplaza
 
 **Presets.** Activa como `error` en `shared`/`base-rules`; la heredan `base`, `backend`, `frontend`, `package` y las bases de `nest`, `next` y `astro`. Es agnóstica al framework y AST-only: no intenta probar estado compartido, flujo ni aliasing.
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/no-local-function-bag` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

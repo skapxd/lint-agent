@@ -74,6 +74,8 @@ Opciones:
 | A4 | Una clase conserva una responsabilidad y un nombre semántico dentro de un presupuesto explícito. |
 | A6 | La detección usa tipos AST y rangos físicos; nunca nombres, decoradores o sufijos de clase. |
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/max-class-size` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

@@ -45,6 +45,8 @@ Exenciones deliberadas: archivos de test, controllers Nest, lifecycle/bootstrap 
 
 No tiene autofix. Propagar, envolver o traducir a excepción HTTP es una decisión de capa; un fix mecánico cambiaría semántica.
 
+**oxlint**: grupo C, corre en ESLint con `configs.oxlintCompanion` porque consulta el checker de TypeScript ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

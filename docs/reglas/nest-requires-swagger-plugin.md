@@ -24,6 +24,8 @@ Sin el plugin, el swagger queda vacío — y como el preset prohíbe documentarl
 
 Si la regla **no encuentra un `nest-cli.json` legible**, la acción es crear o corregir el `nest-cli.json` en la raíz Nest, o ejecutar el lint desde el paquete correcto; con el archivo resuelto, ya configuras el plugin en `compilerOptions`.
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/nest-requires-swagger-plugin` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

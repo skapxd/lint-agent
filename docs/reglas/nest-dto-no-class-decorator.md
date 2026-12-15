@@ -35,6 +35,8 @@ Opciones: `dtoLayerSource` y `allowedClassDecorators`.
 
 Sin autofix: quitar `@Schema`/`@Entity` implica separar modelos y mapear contratos, no una edicion mecanica segura.
 
+**oxlint**: grupo C, corre en ESLint con `configs.oxlintCompanion` porque consulta el checker de TypeScript ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

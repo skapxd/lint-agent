@@ -17,6 +17,8 @@ export class CreateUserDto {
 
 El plugin de `@nestjs/swagger` infiere el **tipo**, pero la `description` y el `example` son intención tuya — y son lo que convierte el swagger en un contrato legible (y en un buen cliente generado). Las propiedades `private`, `protected`, `#privadas` y `static` no se exigen: swagger no las serializa. `dtoFilePatterns` ajusta la convención de archivos si no usas `*.dto.ts`.
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/nest-dto-requires-api-property` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

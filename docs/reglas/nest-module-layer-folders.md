@@ -48,6 +48,8 @@ Los sufijos de infraestructura no están activos por defecto. `repository`, `cli
 
 Sin autofix: mover archivos cambia imports, providers, exports y a veces el grafo de módulos Nest. La regla enseña el destino, pero no hace un rename parcial peligroso. Tampoco valida dirección de imports entre capas; ese contrato necesita otra regla y otra medición.
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/nest-module-layer-folders` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)

@@ -50,6 +50,8 @@ Un handler con nombre en el cuerpo (`const onClick = () => ...`), un callback de
 }]
 ```
 
+**oxlint**: grupo A, corre en oxlint como plugin JS `skapxd/no-functions-inside-components` ([oxlint](../oxlint.md)).
+
 ---
 
 [Indice de reglas](./README.md) | [README principal](../../README.md)
