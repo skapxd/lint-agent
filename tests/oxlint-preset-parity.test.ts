@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -7,18 +7,23 @@ import { ESLint, type Linter } from "eslint";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import plugin from "../src/index";
 import { oxlintNativeRuleNames } from "../src/constants/oxlint-native-rule-names";
+import { oxlintPresets } from "../src/oxlint";
 import type { OpinionatedConfig } from "../src/shared/configs";
 
 /**
- * Paridad de punta a punta (#220): el preset publicado en
- * dist/oxlint/<preset>.oxlintrc.json mas configs.oxlintCompanion.<preset>
- * deben reportar exactamente lo mismo (regla, archivo, linea) que el preset
- * completo de ESLint sobre un proyecto con violaciones de los tres grupos.
- * Lee el dist: `pnpm build` antes (CI y el ritual ya lo hacen).
+ * Paridad de punta a punta (#220): el preset de oxlint (los mismos objetos
+ * que el build escribe en dist/oxlint/<preset>.oxlintrc.json) mas
+ * configs.oxlintCompanion.<preset> deben reportar exactamente lo mismo
+ * (regla, archivo, linea) que el preset completo de ESLint sobre un proyecto
+ * con violaciones de los tres grupos.
+ *
+ * oxlint carga el plugin desde un bundle propio en node_modules/.cache, no
+ * desde dist/: tests/cli.test.ts reconstruye dist/ (con clean) en paralelo.
  */
 const require = createRequire(import.meta.url);
 const repoRoot = path.join(import.meta.dirname, "..");
-const distOxlintDir = path.join(repoRoot, "dist", "oxlint");
+const pluginBundleDir = path.join(repoRoot, "node_modules", ".cache", `oxlint-parity-${process.pid}`);
+const tsupBin = path.join(path.dirname(require.resolve("tsup/package.json")), "dist", "cli-default.js");
 const oxlintBin = path.join(path.dirname(require.resolve("oxlint/package.json")), "bin", "oxlint");
 const presetNames = ["astro", "backend", "base", "frontend", "nest", "next", "package"] as const;
 type PresetName = (typeof presetNames)[number];
@@ -28,11 +33,10 @@ const nativeToPluginRuleId = new Map(
 );
 
 // Una violacion o mas por grupo: A (AST), B (nativas con tipos), C (checker).
-// `src/index.ts` es el archivo ancla de requires-strict-tsconfig: sin ancla la
-// regla reporta en "el primer archivo del run", que en oxlint depende del hilo
-// (ver docs/oxlint.md).
+// Sin archivo ancla a proposito: requires-strict-tsconfig debe avisar en el
+// mismo archivo en los dos linters aunque oxlint reparta los archivos entre
+// hilos (el que elige el tsconfig: src/app/api/route.ts).
 const fixtureFiles: Record<string, string> = {
-  "src/index.ts": "export { loadUserName } from \"./user-service\";",
   "src/user-service.ts": [
     "declare const payload: any;",
     "export async function loadUserName(url: string, retries: number) {",
@@ -79,6 +83,14 @@ describe("paridad de punta a punta: oxlint + companion vs ESLint", () => {
   const fixtureDir = mkdtempSync(path.join(tmpdir(), "skapxd-oxlint-parity-"));
 
   beforeAll(() => {
+    // Sin --no-config correria el onSuccess del build y escribiria en dist/.
+    const build = spawnSync(
+      process.execPath,
+      [tsupBin, "src/index.ts", "--no-config", "--format", "esm", "--out-dir", pluginBundleDir, "--target", "es2022", "--tsconfig", "tsconfig.build.json", "--define.__PKG_VERSION__", "\"0.0.0-oxlint-parity\""],
+      { cwd: repoRoot, encoding: "utf8" },
+    );
+    expect(build.status, build.stderr).toBe(0);
+
     for (const [relativePath, source] of Object.entries(fixtureFiles)) {
       mkdirSync(path.dirname(path.join(fixtureDir, relativePath)), { recursive: true });
       writeFileSync(path.join(fixtureDir, relativePath), `${source}\n`);
@@ -91,7 +103,10 @@ describe("paridad de punta a punta: oxlint + companion vs ESLint", () => {
       }),
     );
   });
-  afterAll(() => rmSync(fixtureDir, { force: true, recursive: true }));
+  afterAll(() => {
+    rmSync(fixtureDir, { force: true, recursive: true });
+    rmSync(pluginBundleDir, { force: true, recursive: true });
+  });
 
   async function lintWithEslint(configs: OpinionatedConfig[]) {
     const eslint = new ESLint({
@@ -111,12 +126,11 @@ describe("paridad de punta a punta: oxlint + companion vs ESLint", () => {
   }
 
   function lintWithOxlint(presetName: PresetName) {
-    const presetPath = path.join(distOxlintDir, `${presetName}.oxlintrc.json`);
-    const preset = JSON.parse(readFileSync(presetPath, "utf8")) as { jsPlugins: Array<{ name: string; specifier: string }> };
-    // El specifier publicado es el nombre del paquete; aqui el paquete es este
-    // repo, asi que se apunta al dist directamente.
-    preset.jsPlugins = preset.jsPlugins.map((jsPlugin) => ({ ...jsPlugin, specifier: path.join(repoRoot, "dist", "index.mjs") }));
-    writeFileSync(path.join(fixtureDir, ".oxlintrc.json"), JSON.stringify({ ...preset, categories: { correctness: "off" } }));
+    const preset = oxlintPresets[presetName];
+    // El specifier publicado es el nombre del paquete; aqui se apunta al
+    // bundle propio del test.
+    const jsPlugins = preset.jsPlugins.map((jsPlugin) => ({ ...jsPlugin, specifier: path.join(pluginBundleDir, "index.mjs") }));
+    writeFileSync(path.join(fixtureDir, ".oxlintrc.json"), JSON.stringify({ ...preset, categories: { correctness: "off" }, jsPlugins }));
 
     const { status, stderr, stdout } = spawnSync(process.execPath, [oxlintBin, "-f", "json", "src"], {
       cwd: fixtureDir,
@@ -133,12 +147,6 @@ describe("paridad de punta a punta: oxlint + companion vs ESLint", () => {
       return `${nativeToPluginRuleId.get(ruleId) ?? ruleId} ${filename}:${labels[0]?.span.line ?? 0}`;
     });
   }
-
-  it("el dist trae un preset por preset de ESLint", () => {
-    for (const presetName of presetNames) {
-      expect(existsSync(path.join(distOxlintDir, `${presetName}.oxlintrc.json`)), `falta dist/oxlint/${presetName}.oxlintrc.json: corre pnpm build`).toBe(true);
-    }
-  });
 
   it.each(presetNames)("preset %s", async (presetName) => {
     const oxlintFindings = lintWithOxlint(presetName);
