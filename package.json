@@ -126,7 +126,7 @@
     "@types/picomatch": "^4.0.3",
     "@typescript-eslint/rule-tester": "^8.76.0",
     "@typescript-eslint/utils": "8.76.0",
-    "@vitest/coverage-v8": "4.1.12",
+    "@vitest/coverage-v8": "5.1.2",
     "eslint": "10.17.0",
     "jiti": "^2.7.0",
     "oxlint": "1.98.0",
@@ -134,7 +134,7 @@
     "tsup": "8.5.1",
     "typescript": "6.0.3",
     "typescript-eslint": "8.76.0",
-    "vitest": "4.1.12"
+    "vitest": "5.1.2"
   },
   "repository": {
     "type": "git",
